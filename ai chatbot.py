@@ -219,62 +219,81 @@ section[data-testid="stSidebar"] .stButton > button:hover {
 .mm-welcome p { color: #4a5d6b; margin: 4px 0; font-size: 1rem; }
 
 /* ---------- Chat messages ---------- */
+/* Every message is a light card with dark text, so it is readable on any theme */
 div[data-testid="stChatMessage"] {
-    background: transparent;
-    padding: 0.6rem 0.4rem;
-    color: var(--ink);
-}
-div[data-testid="stChatMessage"] p,
-div[data-testid="stChatMessage"] li,
-div[data-testid="stChatMessage"] span { color: var(--ink); }
-
-/* AI bubble */
-div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) 
-    [data-testid="stChatMessageContent"] {
-    background: var(--bubble);
-    border: 1px solid #d9e1e7;
+    background: #eef3f6 !important;
+    border: 1px solid #d3dde4;
     border-radius: 14px;
     padding: 14px 18px;
-    max-width: 85%;
+    margin-bottom: 12px;
 }
-/* User bubble (right aligned, dark teal) */
-div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
-    flex-direction: row-reverse;
+div[data-testid="stChatMessage"],
+div[data-testid="stChatMessage"] * {
+    color: #1c2a35 !important;
 }
-div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"])
-    [data-testid="stChatMessageContent"] {
-    background: #17475a;
-    border-radius: 14px;
-    padding: 12px 18px;
-    max-width: 70%;
-    margin-left: auto;
+div[data-testid="stChatMessage"] code {
+    color: #0e6b66 !important;
+    background: #dfe8ed !important;
 }
-div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p {
+div[data-testid="stChatMessage"] pre,
+div[data-testid="stChatMessage"] pre * {
+    background: #0f2230 !important;
+    color: #e6eef3 !important;
+}
+
+/* User messages: dark teal card with white text */
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]),
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background: #17475a !important;
+    border: 1px solid #1f6079;
+}
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]),
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) *,
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]),
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) * {
     color: #ffffff !important;
 }
+
 [data-testid="stChatMessageAvatarAssistant"],
 [data-testid="stChatMessageAvatarUser"] {
     background: #cdeff5 !important;
     border-radius: 50%;
 }
 
-/* Code blocks */
-div[data-testid="stChatMessage"] code { color: #0e6b66; }
-
 /* ---------- Chat input ---------- */
+div[data-testid="stBottom"],
+div[data-testid="stBottom"] > div,
+div[data-testid="stBottomBlockContainer"] {
+    background: transparent !important;
+}
+div[data-testid="stChatInput"],
+div[data-testid="stChatInput"] * {
+    background-color: #ffffff !important;
+    color: #1c2a35 !important;
+}
 div[data-testid="stChatInput"] {
-    background: #ffffff;
-    border: 1px solid #cfd8de;
+    border: 1px solid #4fd1c5 !important;
     border-radius: 12px;
 }
-div[data-testid="stChatInput"] textarea { color: var(--ink) !important; }
+div[data-testid="stChatInput"] textarea {
+    color: #1c2a35 !important;
+    -webkit-text-fill-color: #1c2a35 !important;
+    caret-color: #17475a;
+}
+div[data-testid="stChatInput"] textarea::placeholder {
+    color: #6b7d8a !important;
+    -webkit-text-fill-color: #6b7d8a !important;
+    opacity: 1;
+}
 div[data-testid="stChatInput"] button {
-    background: #17475a;
-    color: #ffffff;
+    background-color: #17475a !important;
     border-radius: 8px;
 }
-div[data-testid="stBottom"], div[data-testid="stBottom"] > div {
-    background: transparent;
+div[data-testid="stChatInput"] button svg,
+div[data-testid="stChatInput"] button svg * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    background-color: transparent !important;
 }
 
 /* ---------- Download button ---------- */
