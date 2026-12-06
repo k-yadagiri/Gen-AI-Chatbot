@@ -356,6 +356,39 @@ if "memory" not in st.session_state:
     st.session_state.memory = []
 
 
+# ------------------ START / SWITCH MODULE ------------------
+def start_module(module):
+    """Sets the active module and starts a fresh chat with its system prompt."""
+
+    # SYSTEM PROMPT (CORE OF DOMAIN CONTROL)
+    system_prompt = f"""
+You are an AI Mentor dedicated ONLY to the selected learning module: {module}.
+
+Your responsibility:
+- Decide whether the user's question belongs to the subject {module} itself.
+
+Rules:
+- If the question is about the concepts, ideas, methods, or topics that DEFINE {module}, answer it.
+- If the question is about any topic that does NOT belong to the subject {module}, do NOT answer it.
+- Do NOT assume a topic belongs to {module} just because it is commonly used together with it.
+- If the question is NOT about {module}, reply ONLY with this exact sentence:
+
+Sorry, I don’t know about this question. Please ask something related to the selected module.
+
+- For valid questions, explain clearly and in a beginner-friendly way.
+"""
+
+    st.session_state.module = module
+    st.session_state.chat = []
+    st.session_state.memory = [("system", system_prompt)]
+
+
+def on_module_change():
+    """Runs when the user clicks a different module after a session has started."""
+    if st.session_state.module is not None:
+        start_module(st.session_state.module_radio)
+
+
 # ------------------ SIDEBAR HELPERS (UI ONLY) ------------------
 def render_session_history():
     """Shows the user's questions from the current session in the sidebar."""
@@ -378,17 +411,21 @@ def render_session_history():
         )
 
 
+# ------------------ SIDEBAR: MODULE SELECTOR (ALWAYS CLICKABLE) ------------------
+st.sidebar.markdown(
+    '<div class="mm-side-title">Select Your Mentor Module</div>',
+    unsafe_allow_html=True,
+)
+module = st.sidebar.radio(
+    "📌 Select a Module",
+    MODULES,
+    key="module_radio",
+    on_change=on_module_change,
+    label_visibility="collapsed",
+)
+
 # ------------------ WELCOME SCREEN ------------------
 if st.session_state.module is None:
-    st.sidebar.markdown(
-        '<div class="mm-side-title">Select Your Mentor Module</div>',
-        unsafe_allow_html=True,
-    )
-    module = st.sidebar.radio(
-        "📌 Select a Module",
-        MODULES,
-        label_visibility="collapsed",
-    )
     start_clicked = st.sidebar.button("START MENTORING SESSION")
 
     st.markdown(
@@ -408,41 +445,11 @@ if st.session_state.module is None:
     )
 
     if start_clicked:
-        st.session_state.module = module
-
-        # SYSTEM PROMPT (CORE OF DOMAIN CONTROL)
-        system_prompt = f"""
-You are an AI Mentor dedicated ONLY to the selected learning module: {module}.
-
-Your responsibility:
-- Decide whether the user's question belongs to the subject {module} itself.
-
-Rules:
-- If the question is about the concepts, ideas, methods, or topics that DEFINE {module}, answer it.
-- If the question is about any topic that does NOT belong to the subject {module}, do NOT answer it.
-- Do NOT assume a topic belongs to {module} just because it is commonly used together with it.
-- If the question is NOT about {module}, reply ONLY with this exact sentence:
-
-Sorry, I don’t know about this question. Please ask something related to the selected module.
-
-- For valid questions, explain clearly and in a beginner-friendly way.
-"""
-
-        st.session_state.memory.append(("system", system_prompt))
+        start_module(module)
         st.rerun()
 
 # ------------------ MODULE CHAT INTERFACE ------------------
 else:
-    # Sidebar: module list with the active one highlighted
-    st.sidebar.markdown(
-        '<div class="mm-side-title">Select Your Mentor Module</div>',
-        unsafe_allow_html=True,
-    )
-    module_items = ""
-    for i, m in enumerate(MODULES, start=1):
-        active = " active" if m == st.session_state.module else ""
-        module_items += f'<div class="mm-module{active}">{i}. {html.escape(m)}</div>'
-    st.sidebar.markdown(module_items, unsafe_allow_html=True)
     render_session_history()
 
     # Main header card
