@@ -8,7 +8,7 @@ It uses **agentic reasoning** to behave like a mentor—analyzing user intent an
 ## 🌐 Live Demo  
 Try out the deployed project here:  
 
-- 🚀 **Streamlit App** → [https://agnetic-ai-chatbot.streamlit.app](https://gen-ai-chatbot-giri.streamlit.app/)/  
+- 🚀 **Streamlit App** → [Click-Here](https://gen-ai-chatbot-giri.streamlit.app/)/  
 
 ---
 
